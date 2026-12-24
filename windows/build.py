@@ -1,4 +1,4 @@
-"""Build native Windows x64 and ARM64 WebView2 executables sharing the exact HTML5 engine."""
+"""Build native Windows x64 and ARM64 WebView2 executables powered by the Go game engine."""
 from pathlib import Path
 import os
 import shutil
@@ -40,15 +40,18 @@ def icon_object(arch: str) -> bytes:
 
 
 if __name__ == "__main__":
-    subprocess.run(["python3", str(root / "build.py")], check=True)
+    subprocess.run(["python3", str(root / "build.py"), "--server-bundle"], check=True)
     out.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         stage = Path(folder)
         shutil.copy(root / "go.mod", stage / "go.mod")
         if (root / "go.sum").exists():
             shutil.copy(root / "go.sum", stage / "go.sum")
-        shutil.copy(here / "main_windows.go", stage / "main_windows.go")
-        shutil.copy(out / "AtelierPiece.html", stage / "bundle.html")
+        shutil.copy(root / "config.json", stage / "config.json")
+        shutil.copy(out / "AtelierPiece-Server.html", stage / "bundle.html")
+        for src in here.glob("*.go"):
+            if not src.name.endswith("_test.go"):
+                shutil.copy(src, stage / src.name)
 
         for arch, label in [("amd64", "Windows-x64"), ("arm64", "Windows-ARM64")]:
             (stage / "icon.syso").write_bytes(icon_object(arch))

@@ -35,9 +35,11 @@ bash macos/build.sh
 # 3. Windows x64 / ARM64 (.exe + .zip) 크로스 빌드
 python3 windows/build.py
 
-# 4. 로컬 개발 서버 실행
-go run .
+# 4. 로컬 개발 서버 실행 (Go + Python 엔진)
+python3 run.py  # 또는 go run .
 
-# 5. 직소 엔진 및 맞물림 검증 테스트
-node --test tests/engine.test.mjs
+# 5. 전체 자동화 테스트 (Python · Go · 오프라인 HTML)
+python3 -m unittest discover -s tests -v
+go test -v ./...
+node tests/offline.cjs
 ```

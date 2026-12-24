@@ -3,3 +3,6 @@ data/
 *.syso
 *.log
 dist/*.app/
+atelier-piece
+atelier-piece.exe
+__pycache__/
