@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tile" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#225b94"/>
+      <stop offset="1" stop-color="#133357"/>
+    </linearGradient>
+    <linearGradient id="terra" x1="16" y1="16" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f2b263"/>
+      <stop offset="1" stop-color="#c85a38"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#tile)" stroke="#f2d6a2" stroke-width="2.2"/>
+  <path d="M18 22 H27 C27 17, 37 17, 37 22 H44 V30 C49 30, 49 40, 44 40 V46 H35 C35 41, 25 41, 25 46 H18 V38 C23 38, 23 28, 18 28 Z" fill="url(#terra)" stroke="#fff6e5" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="31" cy="33" r="4" fill="#fff6e5" opacity="0.9"/>
+</svg>

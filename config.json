@@ -1,0 +1,30 @@
+{
+  "port": 18742,
+  "defaultMode": "normal",
+  "modes": [
+    {
+      "id": "easy",
+      "label": "쉬움",
+      "cols": 4,
+      "rows": 3,
+      "hints": 3,
+      "seconds": 120
+    },
+    {
+      "id": "normal",
+      "label": "보통",
+      "cols": 5,
+      "rows": 4,
+      "hints": 2,
+      "seconds": 180
+    },
+    {
+      "id": "hard",
+      "label": "어려움",
+      "cols": 6,
+      "rows": 5,
+      "hints": 1,
+      "seconds": 260
+    }
+  ]
+}

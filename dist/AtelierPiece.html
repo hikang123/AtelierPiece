@@ -1,0 +1,3114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Piece · 지중해 아틀리에</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRpbGUiIHgxPSI2IiB5MT0iNiIgeDI9IjU4IiB5Mj0iNTgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjI1Yjk0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEzMzM1NyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idGVycmEiIHgxPSIxNiIgeTE9IjE2IiB4Mj0iNTAiIHkyPSI1MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmMmIyNjMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzg1YTM4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxNiIgZmlsbD0idXJsKCN0aWxlKSIgc3Ryb2tlPSIjZjJkNmEyIiBzdHJva2Utd2lkdGg9IjIuMiIvPgogIDxwYXRoIGQ9Ik0xOCAyMiBIMjcgQzI3IDE3LCAzNyAxNywgMzcgMjIgSDQ0IFYzMCBDNDkgMzAsIDQ5IDQwLCA0NCA0MCBWNDYgSDM1IEMzNSA0MSwgMjUgNDEsIDI1IDQ2IEgxOCBWMzggQzIzIDM4LCAyMyAyOCwgMTggMjggWiIgZmlsbD0idXJsKCN0ZXJyYSkiIHN0cm9rZT0iI2ZmZjZlNSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMSIgY3k9IjMzIiByPSI0IiBmaWxsPSIjZmZmNmU1IiBvcGFjaXR5PSIwLjkiLz4KPC9zdmc+Cg==">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f8f2e7;
+  --paper-deep: #ede1ce;
+  --card: rgba(255, 251, 244, 0.88);
+  --card-strong: rgba(255, 250, 241, 0.96);
+  --ink: #241b15;
+  --muted: #6d5c4f;
+  --cobalt: #1d5185;
+  --cobalt-deep: #13395f;
+  --terra: #c95a38;
+  --ochre: #d89b3c;
+  --line: rgba(36, 27, 21, 0.12);
+  --line-strong: rgba(29, 81, 133, 0.34);
+  --danger: #c63838;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic',
+    sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 232, 185, 0.55) 0%, transparent 48%),
+    radial-gradient(circle at 88% 18%, rgba(164, 206, 238, 0.38) 0%, transparent 46%),
+    linear-gradient(160deg, #f8f2e7 0%, #efe3cf 60%, #e7d6be 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.reduced *,
+body.reduced *::before,
+body.reduced *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+#dragLayer,
+#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#dragLayer {
+  z-index: 25;
+}
+
+#fx {
+  z-index: 26;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.18s ease,
+    transform 0.14s ease;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+header {
+  max-width: 1440px;
+  width: 94%;
+  height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 4px 10px rgba(29, 81, 133, 0.22));
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font: 700 22px/1.1 'Georgia', 'Times New Roman', serif;
+  letter-spacing: -0.3px;
+  color: var(--cobalt-deep);
+}
+
+.brand-sub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--terra);
+}
+
+#variants {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  background: rgba(255, 250, 241, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(36, 27, 21, 0.06);
+}
+
+#variants button {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+#variants button[aria-pressed='true'] {
+  background: linear-gradient(135deg, var(--cobalt) 0%, #2a6ea8 100%);
+  color: #fffaf2;
+  box-shadow: 0 4px 14px rgba(29, 81, 133, 0.28);
+}
+
+#variants button:hover:not([aria-pressed='true']) {
+  background: rgba(29, 81, 133, 0.08);
+  color: var(--ink);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav button {
+  height: 40px;
+  min-width: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+nav button:hover {
+  background: rgba(36, 27, 21, 0.06);
+}
+
+nav button[aria-pressed='true'] {
+  background: rgba(29, 81, 133, 0.12);
+  border-color: var(--line-strong);
+  color: var(--cobalt-deep);
+}
+
+nav i {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+}
+
+#recordsBtn svg {
+  color: var(--terra);
+}
+
+main {
+  max-width: 1440px;
+  width: 94%;
+  margin: 18px auto 26px;
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.art-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 12px 30px rgba(36, 27, 21, 0.08);
+}
+
+.art-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--terra);
+  margin-bottom: 6px;
+}
+
+.art-card h1 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--cobalt-deep);
+}
+
+.art-card p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.art-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.art-nav button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(29, 81, 133, 0.07);
+  border: 1px solid var(--line);
+}
+
+.art-nav button:hover {
+  background: rgba(29, 81, 133, 0.15);
+  border-color: var(--line-strong);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(36, 27, 21, 0.18);
+  transition: width 0.2s, background 0.2s;
+  cursor: pointer;
+}
+
+.dots span.active {
+  width: 20px;
+  background: var(--terra);
+}
+
+.dots span.cleared {
+  background: var(--cobalt);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tabs button {
+  height: 40px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.tabs button[aria-pressed='true'] {
+  background: linear-gradient(135deg, var(--terra) 0%, #df7a47 100%);
+  color: #fffaf2;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(201, 90, 56, 0.28);
+}
+
+#meter {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 13px 15px;
+  box-shadow: 0 6px 18px rgba(36, 27, 21, 0.05);
+}
+
+.readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.readout span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.readout svg {
+  color: var(--ochre);
+}
+
+#score {
+  font-size: 18px;
+  color: var(--cobalt-deep);
+}
+
+#chain {
+  font-weight: 700;
+  color: var(--terra);
+}
+
+.track {
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(36, 27, 21, 0.1);
+  overflow: hidden;
+}
+
+#fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--cobalt), #3d8cc4, var(--ochre));
+  transition: width 0.2s ease;
+}
+
+body.urgent #fill {
+  background: linear-gradient(90deg, #d64545, #f09048);
+}
+
+body.urgent #clock {
+  color: var(--danger);
+  animation: pulseUrgent 0.8s infinite alternate;
+}
+
+@keyframes pulseUrgent {
+  from { opacity: 1; }
+  to { opacity: 0.45; }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 13px 8px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(36, 27, 21, 0.05);
+}
+
+.stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.stats > div:not(:last-child) {
+  border-right: 1px solid var(--line);
+}
+
+.stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stats span svg {
+  width: 14px;
+  height: 14px;
+  color: var(--cobalt);
+}
+
+.stats b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 46px;
+  gap: 8px;
+}
+
+.actions button {
+  height: 44px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.actions button:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: #fffdf8;
+}
+
+#resetBtn {
+  background: rgba(29, 81, 133, 0.1);
+  border-color: rgba(29, 81, 133, 0.28);
+  color: var(--cobalt-deep);
+}
+
+#hintBtn em {
+  font-style: normal;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgba(201, 90, 56, 0.14);
+  color: var(--terra);
+  font-size: 12px;
+}
+
+.guide {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 250, 241, 0.65);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Workspace */
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.board-frame {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  padding: 12px;
+  background: linear-gradient(145deg, #fffdf8, #eadbc5);
+  border: 2px solid rgba(190, 152, 102, 0.45);
+  box-shadow:
+    0 20px 50px rgba(36, 27, 21, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+#boardCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 12px;
+  background: #f2e8d7;
+  box-shadow: inset 0 2px 10px rgba(36, 27, 21, 0.12);
+  cursor: pointer;
+}
+
+/* Overlays */
+.overlay-card {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  min-width: min(350px, 86%);
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: var(--card-strong);
+  border: 1px solid rgba(29, 81, 133, 0.24);
+  box-shadow: 0 24px 60px rgba(36, 27, 21, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.overlay-card.hidden {
+  display: none;
+}
+
+.overlay-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--terra);
+}
+
+.overlay-title {
+  font: 700 22px/1.25 'Georgia', serif;
+  color: var(--cobalt-deep);
+}
+
+.primary-cta {
+  height: 50px;
+  padding: 0 34px;
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fffaf2;
+  background: linear-gradient(135deg, var(--cobalt) 0%, #2a6ea8 100%);
+  box-shadow: 0 10px 26px rgba(29, 81, 133, 0.3);
+}
+
+.primary-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(29, 81, 133, 0.36);
+}
+
+.ghost-btn {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 1px solid var(--line-strong);
+  background: rgba(29, 81, 133, 0.06);
+  font-weight: 600;
+  color: var(--cobalt-deep);
+}
+
+.overlay-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.overlay-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Piece Tray */
+.tray-bar {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 14px;
+  box-shadow: 0 10px 28px rgba(36, 27, 21, 0.07);
+}
+
+.tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tray-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cobalt-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tray-title em {
+  font-style: normal;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(29, 81, 133, 0.12);
+  color: var(--cobalt);
+}
+
+.tray-tools {
+  display: flex;
+  gap: 8px;
+}
+
+.chip-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--muted);
+}
+
+.chip-btn[aria-pressed='true'] {
+  background: var(--cobalt);
+  color: #fffaf2;
+  border-color: var(--cobalt);
+}
+
+.piece-tray {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 4px 10px;
+  min-height: 112px;
+  align-items: center;
+}
+
+.tray-piece {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  background: rgba(242, 232, 215, 0.72);
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+  touch-action: none;
+}
+
+.tray-piece:hover {
+  transform: translateY(-3px);
+  border-color: rgba(29, 81, 133, 0.35);
+  box-shadow: 0 8px 18px rgba(36, 27, 21, 0.12);
+}
+
+.tray-piece.selected {
+  border-color: var(--terra);
+  background: rgba(255, 245, 234, 0.96);
+  box-shadow: 0 8px 20px rgba(201, 90, 56, 0.22);
+}
+
+.tray-piece.hinted {
+  border-color: var(--ochre);
+  box-shadow: 0 0 0 4px rgba(216, 155, 60, 0.35);
+}
+
+.tray-piece canvas {
+  max-width: 86px;
+  max-height: 86px;
+  pointer-events: none;
+}
+
+/* Dialogs */
+dialog {
+  padding: 0;
+  border: none;
+  border-radius: 24px;
+  background: #fbf6ec;
+  color: var(--ink);
+  border: 1px solid rgba(29, 81, 133, 0.24);
+  box-shadow: 0 28px 80px rgba(36, 27, 21, 0.32);
+  max-width: min(760px, 92vw);
+  width: 100%;
+  max-height: 86vh;
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background: rgba(24, 18, 12, 0.52);
+  backdrop-filter: blur(5px);
+}
+
+#content {
+  padding: 24px 26px;
+  overflow-y: auto;
+  max-height: 86vh;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--cobalt-deep);
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(36, 27, 21, 0.06);
+}
+
+.close-btn:hover {
+  background: rgba(36, 27, 21, 0.12);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.gallery-item {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s;
+}
+
+.gallery-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--cobalt);
+}
+
+.gallery-item canvas {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: block;
+}
+
+.gallery-item.locked canvas {
+  filter: sepia(0.55) brightness(0.75);
+}
+
+.gallery-meta {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gallery-meta strong {
+  font-size: 13px;
+}
+
+.gallery-meta span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.records-table th,
+.records-table td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.records-table th {
+  font-size: 12px;
+  color: var(--cobalt);
+  font-weight: 700;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.setting-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.setting-row small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.setting-row input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--cobalt);
+  cursor: pointer;
+}
+
+.result-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.result-stars {
+  font-size: 34px;
+  letter-spacing: 6px;
+  color: var(--ochre);
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.result-box {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.result-box span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.result-box b {
+  font-size: 20px;
+  color: var(--cobalt-deep);
+}
+
+/* Toasts */
+#reward,
+#message {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+  display: none;
+  z-index: 30;
+}
+
+#reward {
+  top: 88px;
+  background: linear-gradient(135deg, var(--cobalt), #2c74b0);
+  color: #fffaf2;
+  box-shadow: 0 10px 24px rgba(29, 81, 133, 0.28);
+}
+
+#message {
+  bottom: 24px;
+  background: var(--ink);
+  color: #fffaf2;
+}
+
+@media (max-width: 1020px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRpbGUiIHgxPSI2IiB5MT0iNiIgeDI9IjU4IiB5Mj0iNTgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMjI1Yjk0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEzMzM1NyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idGVycmEiIHgxPSIxNiIgeTE9IjE2IiB4Mj0iNTAiIHkyPSI1MCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmMmIyNjMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYzg1YTM4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxNiIgZmlsbD0idXJsKCN0aWxlKSIgc3Ryb2tlPSIjZjJkNmEyIiBzdHJva2Utd2lkdGg9IjIuMiIvPgogIDxwYXRoIGQ9Ik0xOCAyMiBIMjcgQzI3IDE3LCAzNyAxNywgMzcgMjIgSDQ0IFYzMCBDNDkgMzAsIDQ5IDQwLCA0NCA0MCBWNDYgSDM1IEMzNSA0MSwgMjUgNDEsIDI1IDQ2IEgxOCBWMzggQzIzIDM4LCAyMyAyOCwgMTggMjggWiIgZmlsbD0idXJsKCN0ZXJyYSkiIHN0cm9rZT0iI2ZmZjZlNSIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMSIgY3k9IjMzIiByPSI0IiBmaWxsPSIjZmZmNmU1IiBvcGFjaXR5PSIwLjkiLz4KPC9zdmc+Cg==" alt="">
+    <div class="brand-text">
+      <span class="brand-title">Atelier Piece</span>
+      <span class="brand-sub">지중해 아틀리에</span>
+    </div>
+  </div>
+  <div id="variants" role="tablist" aria-label="게임 모드">
+    <button id="classic" data-icon="palette" aria-pressed="true">클래식</button>
+    <button id="rush" data-icon="bolt" aria-pressed="false">시간 도전</button>
+  </div>
+  <nav>
+    <button id="galleryBtn" data-icon="book">화랑</button>
+    <button id="recordsBtn" data-icon="cup">기록</button>
+    <i></i>
+    <button id="ghostBtn" title="밑그림 보기 (G)" aria-label="밑그림 보기" data-icon="image" aria-pressed="true"></button>
+    <button id="settingsBtn" title="설정" aria-label="설정" data-icon="gear"></button>
+  </nav>
+</header>
+
+<main>
+  <aside class="side">
+    <div class="art-card">
+      <div class="art-badge" id="artNumber">CANVAS 01 / 08</div>
+      <h1 id="artTitle">산토리니의 푸른 돔</h1>
+      <p id="artDesc">에게해의 햇살이 내려앉은 하얀 마을과 코발트빛 지붕을 조각으로 완성해 보세요.</p>
+      <div class="art-nav">
+        <button id="prevArt" title="이전 작품" aria-label="이전 작품" data-icon="chevLeft"></button>
+        <span id="artDots" class="dots" aria-hidden="true"></span>
+        <button id="nextArt" title="다음 작품" aria-label="다음 작품" data-icon="chevRight"></button>
+      </div>
+    </div>
+
+    <div id="modes" class="tabs" aria-label="난이도"></div>
+
+    <div id="meter">
+      <div class="readout">
+        <span data-icon="star"><strong id="score">0</strong> 점</span>
+        <span id="chain">콤보 ×0</span>
+      </div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="stats">
+      <div><span data-icon="time">시간</span><b id="clock">00:00</b></div>
+      <div><span data-icon="piece">완성</span><b id="placedCount">0 / 20</b></div>
+      <div><span data-icon="moves">시도</span><b id="movesCount">0</b></div>
+    </div>
+
+    <div class="actions">
+      <button id="resetBtn" data-icon="reset">다시 시작</button>
+      <button id="hintBtn" data-icon="eye">힌트 <em id="hintsLeft">2</em></button>
+      <button id="pauseBtn" title="일시정지 (Esc)" aria-label="일시정지" data-icon="pause"></button>
+    </div>
+
+    <p id="guide" class="guide" aria-live="polite">조각을 드래그하거나 선택해 알맞은 자리에 맞춰 보세요.</p>
+  </aside>
+
+  <section class="workspace" aria-label="퍼즐 작업대">
+    <div class="board-frame" id="boardFrame">
+      <canvas id="boardCanvas" width="960" height="720"></canvas>
+
+      <div id="startOverlay" class="overlay-card">
+        <div class="overlay-kicker">✦ ATELIER PIECE ✦</div>
+        <div class="overlay-title" id="overlayArtTitle">산토리니의 푸른 돔</div>
+        <button id="startBtn" class="primary-cta" data-icon="play">퍼즐 시작</button>
+        <div class="overlay-meta" id="overlayMeta">보통 · 5 × 4 (20조각) · 힌트 2회</div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay-card hidden">
+        <div class="overlay-kicker">일시정지</div>
+        <div class="overlay-title">잠시 붓을 내려놓은 아틀리에</div>
+        <div class="overlay-actions">
+          <button id="resumeBtn" class="primary-cta" data-icon="play">계속하기</button>
+          <button id="restartFromPause" class="ghost-btn" data-icon="reset">처음부터</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tray-bar">
+      <div class="tray-head">
+        <span class="tray-title">조각 트레이 <em id="trayCount">0</em></span>
+        <div class="tray-tools">
+          <button id="edgeFilterBtn" class="chip-btn" aria-pressed="false" title="테두리 조각만 보기 (E)">테두리만 보기</button>
+          <button id="shuffleTrayBtn" class="chip-btn" title="남은 조각 섞기">섞기</button>
+        </div>
+      </div>
+      <div id="pieceTray" class="piece-tray" aria-label="남은 퍼즐 조각"></div>
+    </div>
+  </section>
+</main>
+
+<canvas id="dragLayer" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<dialog id="popup"><div id="content"></div></dialog>
+<div id="reward" role="status"></div>
+<div id="message" role="status"></div>
+<script>
+window.__ATELIER_CONFIG__ = {"port": 18742, "defaultMode": "normal", "modes": [{"id": "easy", "label": "쉬움", "cols": 4, "rows": 3, "hints": 3, "seconds": 120}, {"id": "normal", "label": "보통", "cols": 5, "rows": 4, "hints": 2, "seconds": 180}, {"id": "hard", "label": "어려움", "cols": 6, "rows": 5, "hints": 1, "seconds": 260}]};
+;
+'use strict'
+
+window.AtelierAudio = (() => {
+  let ctx = null
+  let musicEnabled = true
+  let sfxEnabled = true
+  let bgmTimer = null
+  let step = 0
+  let paused = false
+
+  // Warm Mediterranean nylon guitar / marimba arpeggio (Hz)
+  const arp = [
+    220.0, 277.18, 329.63, 440.0, 329.63, 277.18,
+    196.0, 246.94, 293.66, 392.0, 293.66, 246.94,
+    174.61, 220.0, 261.63, 349.23, 261.63, 220.0,
+    164.81, 207.65, 246.94, 329.63, 246.94, 207.65,
+  ]
+
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext
+      if (!AC) return null
+      ctx = new AC()
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+    return ctx
+  }
+
+  function tone(freq, dur, type = 'triangle', vol = 0.07, delay = 0) {
+    const c = ensure()
+    if (!c) return
+    const now = c.currentTime + delay
+    const osc = c.createOscillator()
+    const g = c.createGain()
+    osc.type = type
+    osc.frequency.setValueAtTime(freq, now)
+    g.gain.setValueAtTime(0.0001, now)
+    g.gain.exponentialRampToValueAtTime(vol, now + 0.015)
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur)
+    osc.connect(g)
+    g.connect(c.destination)
+    osc.start(now)
+    osc.stop(now + dur + 0.04)
+  }
+
+  function startBgm() {
+    if (bgmTimer || !musicEnabled || paused) return
+    bgmTimer = setInterval(() => {
+      if (!musicEnabled || paused || document.hidden) return
+      const c = ensure()
+      if (!c || c.state !== 'running') return
+      const f = arp[step % arp.length]
+      tone(f, 0.85, 'triangle', 0.028, 0)
+      step++
+    }, 520)
+  }
+
+  function stopBgm() {
+    if (bgmTimer) {
+      clearInterval(bgmTimer)
+      bgmTimer = null
+    }
+  }
+
+  return {
+    unlock() {
+      ensure()
+      if (musicEnabled && !paused) startBgm()
+    },
+    setMusic(on) {
+      musicEnabled = !!on
+      if (musicEnabled && !paused) startBgm()
+      else stopBgm()
+    },
+    setSfx(on) {
+      sfxEnabled = !!on
+    },
+    setPaused(p) {
+      paused = !!p
+      if (paused) stopBgm()
+      else if (musicEnabled) startBgm()
+    },
+    click() {
+      if (!sfxEnabled) return
+      tone(420, 0.06, 'sine', 0.06)
+    },
+    pickup() {
+      if (!sfxEnabled) return
+      tone(340, 0.08, 'triangle', 0.06)
+      tone(460, 0.08, 'sine', 0.04, 0.03)
+    },
+    snap(combo = 1) {
+      if (!sfxEnabled) return
+      // Tactile wooden click + warm harmonic chime
+      const lift = Math.min(combo - 1, 6) * 35
+      tone(240, 0.06, 'square', 0.04, 0)
+      tone(523.25 + lift, 0.22, 'triangle', 0.1, 0.02)
+      tone(659.25 + lift, 0.28, 'sine', 0.08, 0.08)
+    },
+    miss() {
+      if (!sfxEnabled) return
+      tone(190, 0.14, 'triangle', 0.05)
+    },
+    hint() {
+      if (!sfxEnabled) return
+      tone(587.33, 0.22, 'sine', 0.08, 0)
+      tone(783.99, 0.3, 'triangle', 0.07, 0.09)
+    },
+    win() {
+      if (!sfxEnabled) return
+      const notes = [440, 554.37, 659.25, 880]
+      notes.forEach((n, i) => tone(n, 0.55, 'triangle', 0.1, i * 0.11))
+    },
+    lose() {
+      if (!sfxEnabled) return
+      const notes = [349.23, 329.63, 293.66, 220]
+      notes.forEach((n, i) => tone(n, 0.4, 'sine', 0.08, i * 0.12))
+    },
+  }
+})()
+
+;
+'use strict'
+
+;(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory()
+  } else {
+    root.AtelierPaintings = factory()
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath()
+    ctx.moveTo(x + r, y)
+    ctx.arcTo(x + w, y, x + w, y + h, r)
+    ctx.arcTo(x + w, y + h, x, y + h, r)
+    ctx.arcTo(x, y + h, x, y, r)
+    ctx.arcTo(x, y, x + w, y, r)
+    ctx.closePath()
+  }
+
+  // 1. Santorini Blue Domes
+  function drawSantorini(ctx) {
+    const sky = ctx.createLinearGradient(0, 0, 0, 420)
+    sky.addColorStop(0, '#1e69b5')
+    sky.addColorStop(0.55, '#59a6e8')
+    sky.addColorStop(1, '#cbe7fb')
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 0, 960, 720)
+
+    // Sun & soft clouds
+    ctx.fillStyle = '#fff5cc'
+    ctx.beginPath()
+    ctx.arc(790, 120, 56, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = 'rgba(255,255,255,0.75)'
+    for (const [cx, cy, r] of [[180, 120, 48], [225, 112, 58], [275, 125, 42], [530, 95, 40], [575, 92, 48]]) {
+      ctx.beginPath()
+      ctx.arc(cx, cy, r, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Aegean Sea
+    const sea = ctx.createLinearGradient(0, 390, 0, 720)
+    sea.addColorStop(0, '#16589e')
+    sea.addColorStop(0.5, '#0e417a')
+    sea.addColorStop(1, '#092d57')
+    ctx.fillStyle = sea
+    ctx.fillRect(0, 390, 960, 330)
+
+    // Sailboat on horizon
+    ctx.fillStyle = '#ffffff'
+    ctx.beginPath()
+    ctx.moveTo(745, 455)
+    ctx.lineTo(745, 375)
+    ctx.lineTo(792, 448)
+    ctx.closePath()
+    ctx.fill()
+    ctx.fillStyle = '#c95a38'
+    ctx.beginPath()
+    ctx.moveTo(718, 458)
+    ctx.lineTo(798, 458)
+    ctx.lineTo(784, 474)
+    ctx.lineTo(732, 474)
+    ctx.closePath()
+    ctx.fill()
+
+    // Volcanic caldera cliff
+    ctx.fillStyle = '#5e453b'
+    ctx.beginPath()
+    ctx.moveTo(0, 420)
+    ctx.lineTo(540, 480)
+    ctx.lineTo(660, 720)
+    ctx.lineTo(0, 720)
+    ctx.closePath()
+    ctx.fill()
+
+    // Whitewashed Cycladic buildings
+    const blocks = [
+      [30, 310, 190, 260, '#f7f3eb'],
+      [185, 250, 230, 320, '#ffffff'],
+      [375, 335, 210, 265, '#f2ece2'],
+      [85, 465, 290, 255, '#fbf8f2'],
+      [350, 515, 265, 205, '#efe8dc'],
+    ]
+    for (const [x, y, w, h, col] of blocks) {
+      ctx.fillStyle = col
+      roundRect(ctx, x, y, w, h, 10)
+      ctx.fill()
+      ctx.strokeStyle = 'rgba(29, 81, 133, 0.14)'
+      ctx.lineWidth = 3
+      ctx.stroke()
+    }
+
+    // Iconic Cobalt Domes
+    for (const [dx, dy, dr] of [[298, 252, 92], [125, 312, 66], [478, 336, 74]]) {
+      const dg = ctx.createRadialGradient(dx - dr * 0.25, dy - dr * 0.4, 8, dx, dy, dr)
+      dg.addColorStop(0, '#3a8ee0')
+      dg.addColorStop(1, '#124680')
+      ctx.fillStyle = dg
+      ctx.beginPath()
+      ctx.arc(dx, dy, dr, Math.PI, 0)
+      ctx.closePath()
+      ctx.fill()
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(dx - 4, dy - dr - 24, 8, 26)
+      ctx.fillRect(dx - 14, dy - dr - 16, 28, 7)
+    }
+
+    // Blue windows & doors
+    ctx.fillStyle = '#1b5da3'
+    for (const [wx, wy, ww, wh] of [[242, 310, 38, 56], [312, 310, 38, 56], [150, 520, 44, 68], [440, 405, 40, 58], [450, 565, 52, 76]]) {
+      roundRect(ctx, wx, wy, ww, wh, 18)
+      ctx.fill()
+    }
+
+    // Vibrant Magenta Bougainvillea foreground
+    const petals = [
+      [56, 560, 42], [108, 595, 48], [62, 635, 44], [148, 650, 38],
+      [845, 565, 52], [905, 525, 46], [895, 615, 54], [810, 645, 44],
+    ]
+    for (const [bx, by, br] of petals) {
+      ctx.fillStyle = '#2d7a47'
+      ctx.beginPath()
+      ctx.arc(bx + 12, by + 10, br * 0.9, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#d9327a'
+      ctx.beginPath()
+      ctx.arc(bx, by, br * 0.78, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#f25ca0'
+      ctx.beginPath()
+      ctx.arc(bx - 8, by - 8, br * 0.42, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }
+
+  // 2. Amalfi Lemon Grove
+  function drawAmalfi(ctx) {
+    const bg = ctx.createLinearGradient(0, 0, 0, 720)
+    bg.addColorStop(0, '#3e8fd4')
+    bg.addColorStop(0.45, '#9ed4f5')
+    bg.addColorStop(0.46, '#1a68a8')
+    bg.addColorStop(1, '#124c80')
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, 960, 720)
+
+    // Distant coastal cliffs & pastel town
+    ctx.fillStyle = '#738c6e'
+    ctx.beginPath()
+    ctx.moveTo(0, 330)
+    ctx.quadraticCurveTo(220, 175, 450, 330)
+    ctx.lineTo(0, 330)
+    ctx.fill()
+    const houses = [[130, 265, 48, 42, '#f5c38a'], [182, 245, 54, 62, '#f29b82'], [240, 270, 52, 40, '#fff2d6'], [298, 258, 44, 52, '#e8a87c']]
+    for (const [hx, hy, hw, hh, col] of houses) {
+      ctx.fillStyle = col
+      ctx.fillRect(hx, hy, hw, hh)
+      ctx.fillStyle = '#b54a32'
+      ctx.fillRect(hx - 3, hy - 8, hw + 6, 9)
+    }
+
+    // Warm Terracotta stone terrace & balustrade
+    ctx.fillStyle = '#e8c499'
+    ctx.fillRect(0, 520, 960, 200)
+    ctx.fillStyle = '#d19e6c'
+    ctx.fillRect(0, 505, 960, 22)
+    ctx.fillStyle = '#f5e1c3'
+    for (let x = 40; x < 960; x += 68) {
+      roundRect(ctx, x, 527, 26, 115, 8)
+      ctx.fill()
+    }
+
+    // Lush overhead lemon pergola branches
+    ctx.strokeStyle = '#4a3222'
+    ctx.lineWidth = 18
+    ctx.beginPath()
+    ctx.moveTo(0, 95)
+    ctx.quadraticCurveTo(480, 130, 960, 80)
+    ctx.stroke()
+
+    const leaves = [
+      [110, 120], [190, 145], [290, 115], [390, 155], [490, 125], [590, 150], [700, 118], [810, 145], [885, 110],
+      [95, 220], [160, 275], [840, 225], [895, 285],
+    ]
+    for (const [lx, ly] of leaves) {
+      ctx.fillStyle = '#256e3e'
+      ctx.beginPath()
+      ctx.ellipse(lx - 24, ly, 46, 22, -0.35, 0, Math.PI * 2)
+      ctx.ellipse(lx + 24, ly + 8, 46, 22, 0.35, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#3c9956'
+      ctx.beginPath()
+      ctx.ellipse(lx, ly - 10, 42, 20, 0.1, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Bright Amalfi Lemons
+    const lemons = [[145, 168, 34], [285, 182, 38], [445, 198, 36], [625, 178, 40], [795, 192, 36], [118, 285, 32], [865, 275, 34]]
+    for (const [x, y, r] of lemons) {
+      const lg = ctx.createRadialGradient(x - 10, y - 10, 4, x, y, r)
+      lg.addColorStop(0, '#fff799')
+      lg.addColorStop(0.65, '#f5d22d')
+      lg.addColorStop(1, '#cf9d15')
+      ctx.fillStyle = lg
+      ctx.beginPath()
+      ctx.ellipse(x, y, r * 0.84, r * 1.05, 0.15, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Ceramic pitcher & basket of lemons on terrace
+    ctx.fillStyle = '#1f5c9e'
+    ctx.beginPath()
+    ctx.ellipse(735, 595, 58, 72, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#fff5e0'
+    ctx.fillRect(682, 582, 106, 24)
+    ctx.fillStyle = '#f5d22d'
+    ctx.beginPath()
+    ctx.arc(735, 594, 10, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Wicker bowl left
+    ctx.fillStyle = '#b57b45'
+    ctx.beginPath()
+    ctx.arc(245, 610, 88, 0, Math.PI)
+    ctx.closePath()
+    ctx.fill()
+    for (const [x, y] of [[210, 595], [248, 585], [285, 596], [230, 565], [268, 566]]) {
+      ctx.fillStyle = '#f5d22d'
+      ctx.beginPath()
+      ctx.ellipse(x, y, 26, 20, -0.2, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }
+
+  // 3. Venice Canal Sunset
+  function drawVenice(ctx) {
+    const sky = ctx.createLinearGradient(0, 0, 0, 430)
+    sky.addColorStop(0, '#3a346e')
+    sky.addColorStop(0.45, '#b85358')
+    sky.addColorStop(0.85, '#f29e52')
+    sky.addColorStop(1, '#ffe08a')
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 0, 960, 720)
+
+    // Setting sun
+    ctx.fillStyle = '#fff1b8'
+    ctx.beginPath()
+    ctx.arc(480, 340, 78, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Canal water with warm sunset reflection
+    const water = ctx.createLinearGradient(0, 430, 0, 720)
+    water.addColorStop(0, '#d97a4a')
+    water.addColorStop(0.5, '#5b4c7a')
+    water.addColorStop(1, '#23284a')
+    ctx.fillStyle = water
+    ctx.fillRect(0, 430, 960, 290)
+
+    // Shimmering sun reflection
+    ctx.fillStyle = 'rgba(255, 232, 150, 0.55)'
+    for (let y = 448; y < 700; y += 22) {
+      const w = 150 - (y - 448) * 0.28
+      roundRect(ctx, 480 - w / 2, y, w, 9, 4)
+      ctx.fill()
+    }
+
+    // Left & Right Venetian palazzos
+    const palazzos = [
+      [0, 120, 180, 350, '#d46a4c'],
+      [175, 170, 145, 300, '#e8a85a'],
+      [645, 165, 150, 305, '#c95c50'],
+      [790, 110, 170, 360, '#dfa056'],
+    ]
+    for (const [x, y, w, h, col] of palazzos) {
+      ctx.fillStyle = col
+      ctx.fillRect(x, y, w, h)
+      ctx.fillStyle = '#fff0c2'
+      for (let wy = y + 40; wy < y + h - 60; wy += 68) {
+        for (let wx = x + 24; wx < x + w - 34; wx += 52) {
+          roundRect(ctx, wx, wy, 28, 42, 14)
+          ctx.fill()
+        }
+      }
+    }
+
+    // Arched Stone Bridge (Rialto-inspired)
+    ctx.fillStyle = '#e8d8c0'
+    ctx.beginPath()
+    ctx.moveTo(270, 450)
+    ctx.quadraticCurveTo(480, 325, 690, 450)
+    ctx.lineTo(690, 405)
+    ctx.quadraticCurveTo(480, 280, 270, 405)
+    ctx.closePath()
+    ctx.fill()
+
+    // Gondola in foreground
+    ctx.fillStyle = '#1a1824'
+    ctx.beginPath()
+    ctx.moveTo(220, 585)
+    ctx.quadraticCurveTo(470, 668, 745, 570)
+    ctx.lineTo(725, 610)
+    ctx.quadraticCurveTo(470, 695, 245, 620)
+    ctx.closePath()
+    ctx.fill()
+    // Striped mooring poles
+    for (const [px, py] of [[120, 470], [835, 465]]) {
+      ctx.fillStyle = '#c93c3c'
+      ctx.fillRect(px, py, 20, 175)
+      ctx.fillStyle = '#fff5e4'
+      for (let sy = py + 15; sy < py + 160; sy += 34) {
+        ctx.fillRect(px, sy, 20, 14)
+      }
+    }
+  }
+
+  // 4. Provence Lavender Hills
+  function drawProvence(ctx) {
+    const sky = ctx.createLinearGradient(0, 0, 0, 340)
+    sky.addColorStop(0, '#4f78c4')
+    sky.addColorStop(0.65, '#f2b885')
+    sky.addColorStop(1, '#ffe3a3')
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 0, 960, 720)
+
+    // Distant hills
+    ctx.fillStyle = '#757fb0'
+    ctx.beginPath()
+    ctx.moveTo(0, 320)
+    ctx.quadraticCurveTo(280, 210, 560, 300)
+    ctx.quadraticCurveTo(790, 215, 960, 290)
+    ctx.lineTo(960, 720)
+    ctx.lineTo(0, 720)
+    ctx.fill()
+
+    // Golden meadow hill
+    ctx.fillStyle = '#b0a652'
+    ctx.beginPath()
+    ctx.moveTo(0, 350)
+    ctx.quadraticCurveTo(480, 275, 960, 360)
+    ctx.lineTo(960, 720)
+    ctx.lineTo(0, 720)
+    ctx.fill()
+
+    // Stone Provence Farmhouse on crest
+    ctx.fillStyle = '#ebd7b5'
+    ctx.fillRect(615, 245, 165, 92)
+    ctx.fillStyle = '#bd5b3c'
+    ctx.beginPath()
+    ctx.moveTo(600, 248)
+    ctx.lineTo(698, 200)
+    ctx.lineTo(795, 248)
+    ctx.closePath()
+    ctx.fill()
+    ctx.fillStyle = '#5c4033'
+    ctx.fillRect(682, 286, 30, 51)
+    ctx.fillStyle = '#6da6c9'
+    ctx.fillRect(638, 274, 24, 28)
+    ctx.fillRect(732, 274, 24, 28)
+
+    // Cypress trees
+    for (const [cx, cy, ch] of [[575, 335, 130], [540, 340, 105], [818, 342, 120]]) {
+      ctx.fillStyle = '#254f34'
+      ctx.beginPath()
+      ctx.ellipse(cx, cy - ch * 0.45, 18, ch * 0.52, 0, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Sweeping Perspective Lavender Rows
+    const rowCols = ['#5c3ca8', '#7952c9', '#946be0', '#6844b8', '#865fd4']
+    for (let i = -5; i <= 5; i++) {
+      ctx.fillStyle = rowCols[Math.abs(i) % rowCols.length]
+      ctx.beginPath()
+      ctx.moveTo(460 + i * 28, 345)
+      ctx.lineTo(460 + (i + 0.72) * 28, 345)
+      ctx.lineTo(480 + (i + 0.85) * 145, 720)
+      ctx.lineTo(480 + i * 145, 720)
+      ctx.closePath()
+      ctx.fill()
+    }
+  }
+
+  // 5. Porto Azulejo Plaza
+  function drawPorto(ctx) {
+    // Rich blue & white ceramic tile wall backdrop
+    ctx.fillStyle = '#f5f2eb'
+    ctx.fillRect(0, 0, 960, 720)
+
+    // Azulejo geometric mosaic grid top half
+    const tileS = 80
+    for (let y = 0; y < 480; y += tileS) {
+      for (let x = 0; x < 960; x += tileS) {
+        ctx.strokeStyle = 'rgba(25, 78, 145, 0.25)'
+        ctx.lineWidth = 2
+        ctx.strokeRect(x, y, tileS, tileS)
+        ctx.fillStyle = (x / tileS + y / tileS) % 2 === 0 ? '#1b559c' : '#2d72bf'
+        ctx.beginPath()
+        ctx.moveTo(x + 40, y + 10)
+        ctx.lineTo(x + 70, y + 40)
+        ctx.lineTo(x + 40, y + 70)
+        ctx.lineTo(x + 10, y + 40)
+        ctx.closePath()
+        ctx.fill()
+        ctx.fillStyle = '#f5f2eb'
+        ctx.beginPath()
+        ctx.arc(x + 40, y + 40, 12, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+
+    // Cobblestone plaza floor
+    ctx.fillStyle = '#d9cbb8'
+    ctx.fillRect(0, 480, 960, 240)
+
+    // Classic Yellow Porto Tram!
+    ctx.fillStyle = '#f0b829'
+    roundRect(ctx, 115, 290, 420, 245, 22)
+    ctx.fill()
+    ctx.fillStyle = '#fff7e0'
+    roundRect(ctx, 130, 305, 390, 118, 14)
+    ctx.fill()
+    ctx.fillStyle = '#244b75'
+    for (let wx = 152; wx <= 430; wx += 88) {
+      roundRect(ctx, wx, 322, 68, 86, 8)
+      ctx.fill()
+    }
+    ctx.fillStyle = '#b5432d'
+    ctx.fillRect(115, 428, 420, 20)
+    // Tram wheels & pantograph
+    ctx.fillStyle = '#2b2420'
+    ctx.beginPath()
+    ctx.arc(215, 540, 28, 0, Math.PI * 2)
+    ctx.arc(435, 540, 28, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = '#3a322d'
+    ctx.lineWidth = 5
+    ctx.beginPath()
+    ctx.moveTo(290, 290)
+    ctx.lineTo(325, 225)
+    ctx.lineTo(360, 290)
+    ctx.stroke()
+
+    // Ornate Azulejo Fountain right
+    ctx.fillStyle = '#1b559c'
+    roundRect(ctx, 640, 455, 240, 92, 16)
+    ctx.fill()
+    ctx.fillStyle = '#8ad4f5'
+    ctx.beginPath()
+    ctx.ellipse(760, 460, 108, 22, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#e8dec8'
+    ctx.fillRect(740, 335, 40, 125)
+    ctx.beginPath()
+    ctx.arc(760, 340, 56, 0, Math.PI)
+    ctx.fill()
+    // Water arcs
+    ctx.strokeStyle = '#c8f0ff'
+    ctx.lineWidth = 4
+    ctx.beginPath()
+    ctx.moveTo(760, 320)
+    ctx.quadraticCurveTo(695, 290, 685, 450)
+    ctx.moveTo(760, 320)
+    ctx.quadraticCurveTo(825, 290, 835, 450)
+    ctx.stroke()
+  }
+
+  // 6. Mediterranean Lighthouse
+  function drawLighthouse(ctx) {
+    const sky = ctx.createLinearGradient(0, 0, 0, 450)
+    sky.addColorStop(0, '#173861')
+    sky.addColorStop(0.55, '#3b73a8')
+    sky.addColorStop(1, '#f7c588')
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 0, 960, 720)
+
+    // Lighthouse beam
+    const beam = ctx.createLinearGradient(650, 175, 60, 260)
+    beam.addColorStop(0, 'rgba(255, 245, 178, 0.72)')
+    beam.addColorStop(1, 'rgba(255, 245, 178, 0)')
+    ctx.fillStyle = beam
+    ctx.beginPath()
+    ctx.moveTo(650, 175)
+    ctx.lineTo(0, 85)
+    ctx.lineTo(0, 315)
+    ctx.closePath()
+    ctx.fill()
+
+    // Sea
+    const sea = ctx.createLinearGradient(0, 430, 0, 720)
+    sea.addColorStop(0, '#1a5a8c')
+    sea.addColorStop(1, '#0c2c4d')
+    ctx.fillStyle = sea
+    ctx.fillRect(0, 430, 960, 290)
+
+    // Rocky headland right
+    ctx.fillStyle = '#5c493e'
+    ctx.beginPath()
+    ctx.moveTo(470, 720)
+    ctx.lineTo(540, 465)
+    ctx.lineTo(960, 435)
+    ctx.lineTo(960, 720)
+    ctx.closePath()
+    ctx.fill()
+
+    // Red & White Striped Lighthouse
+    ctx.fillStyle = '#ffffff'
+    ctx.beginPath()
+    ctx.moveTo(605, 470)
+    ctx.lineTo(626, 200)
+    ctx.lineTo(684, 200)
+    ctx.lineTo(705, 470)
+    ctx.closePath()
+    ctx.fill()
+    ctx.fillStyle = '#d14338'
+    ctx.fillRect(619, 250, 72, 46)
+    ctx.fillRect(612, 345, 86, 50)
+    // Lantern dome
+    ctx.fillStyle = '#ffe98c'
+    ctx.fillRect(628, 152, 54, 48)
+    ctx.fillStyle = '#c9382e'
+    ctx.beginPath()
+    ctx.arc(655, 154, 32, Math.PI, 0)
+    ctx.fill()
+
+    // Keeper's cottage
+    ctx.fillStyle = '#f5ebd8'
+    ctx.fillRect(720, 375, 155, 95)
+    ctx.fillStyle = '#c44d38'
+    ctx.beginPath()
+    ctx.moveTo(706, 378)
+    ctx.lineTo(798, 325)
+    ctx.lineTo(890, 378)
+    ctx.closePath()
+    ctx.fill()
+
+    // Fishing boats in harbor left
+    for (const [bx, by, col] of [[225, 565, '#e87842'], [365, 610, '#f0c442']]) {
+      ctx.fillStyle = col
+      ctx.beginPath()
+      ctx.moveTo(bx - 75, by)
+      ctx.lineTo(bx + 75, by)
+      ctx.lineTo(bx + 54, by + 32)
+      ctx.lineTo(bx - 54, by + 32)
+      ctx.closePath()
+      ctx.fill()
+      ctx.fillStyle = '#fff9ec'
+      ctx.fillRect(bx - 22, by - 30, 44, 30)
+    }
+  }
+
+  // 7. Olive Terrace Cafe
+  function drawOliveCafe(ctx) {
+    // Sea & sunny sky backdrop
+    const bg = ctx.createLinearGradient(0, 0, 0, 460)
+    bg.addColorStop(0, '#4d9de0')
+    bg.addColorStop(0.58, '#b5e0fa')
+    bg.addColorStop(0.59, '#1c639e')
+    bg.addColorStop(1, '#12497a')
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, 960, 720)
+
+    // Striped Mediterranean Awning Top
+    for (let i = 0; i < 12; i++) {
+      ctx.fillStyle = i % 2 === 0 ? '#1d548c' : '#fff8ec'
+      ctx.fillRect(i * 80, 0, 80, 118)
+      ctx.beginPath()
+      ctx.arc(i * 80 + 40, 118, 40, 0, Math.PI)
+      ctx.fill()
+    }
+
+    // Warm Limestone Terrace Floor
+    ctx.fillStyle = '#e8d8be'
+    ctx.fillRect(0, 455, 960, 265)
+
+    // Potted Olive Tree Left
+    ctx.fillStyle = '#c4643c'
+    roundRect(ctx, 88, 485, 130, 128, 12)
+    ctx.fill()
+    ctx.strokeStyle = '#6b4d38'
+    ctx.lineWidth = 22
+    ctx.beginPath()
+    ctx.moveTo(153, 485)
+    ctx.quadraticCurveTo(135, 375, 165, 290)
+    ctx.stroke()
+    for (const [cx, cy, r] of [[115, 275, 68], [185, 250, 76], [235, 305, 58], [140, 325, 56]]) {
+      ctx.fillStyle = '#6e8c58'
+      ctx.beginPath()
+      ctx.arc(cx, cy, r, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#8da872'
+      ctx.beginPath()
+      ctx.arc(cx - 12, cy - 12, r * 0.55, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Bistro Table Center-Right
+    ctx.fillStyle = '#332924'
+    ctx.fillRect(548, 510, 24, 175)
+    ctx.fillStyle = '#fffaf0'
+    ctx.beginPath()
+    ctx.ellipse(560, 508, 195, 62, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = '#c9a368'
+    ctx.lineWidth = 6
+    ctx.stroke()
+
+    // Espresso cup, croissant, orange juice
+    ctx.fillStyle = '#1d548c'
+    roundRect(ctx, 455, 452, 54, 46, 12)
+    ctx.fill()
+    ctx.fillStyle = '#f5a638'
+    roundRect(ctx, 620, 425, 46, 74, 8)
+    ctx.fill()
+    // Croissant
+    ctx.fillStyle = '#d98838'
+    ctx.beginPath()
+    ctx.ellipse(558, 488, 44, 20, -0.1, 0, Math.PI * 2)
+    ctx.fill()
+  }
+
+  // 8. Tuscany Sunflower Field
+  function drawTuscany(ctx) {
+    const sky = ctx.createLinearGradient(0, 0, 0, 320)
+    sky.addColorStop(0, '#3a78bd')
+    sky.addColorStop(0.7, '#9ccbf0')
+    sky.addColorStop(1, '#fce7b2')
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 0, 960, 720)
+
+    // Rolling Tuscan Hills
+    ctx.fillStyle = '#7b994c'
+    ctx.beginPath()
+    ctx.moveTo(0, 340)
+    ctx.quadraticCurveTo(260, 215, 540, 315)
+    ctx.quadraticCurveTo(790, 210, 960, 295)
+    ctx.lineTo(960, 720)
+    ctx.lineTo(0, 720)
+    ctx.fill()
+
+    ctx.fillStyle = '#5c7d36'
+    ctx.beginPath()
+    ctx.moveTo(0, 430)
+    ctx.quadraticCurveTo(460, 325, 960, 420)
+    ctx.lineTo(960, 720)
+    ctx.lineTo(0, 720)
+    ctx.fill()
+
+    // Winding Cypress Road
+    ctx.fillStyle = '#e3cca4'
+    ctx.beginPath()
+    ctx.moveTo(500, 290)
+    ctx.quadraticCurveTo(410, 420, 560, 520)
+    ctx.quadraticCurveTo(640, 580, 520, 720)
+    ctx.lineTo(630, 720)
+    ctx.quadraticCurveTo(730, 580, 620, 505)
+    ctx.quadraticCurveTo(470, 415, 530, 290)
+    ctx.closePath()
+    ctx.fill()
+
+    // Villa on hill
+    ctx.fillStyle = '#f2d9b1'
+    ctx.fillRect(465, 220, 125, 72)
+    ctx.fillStyle = '#c45638'
+    ctx.beginPath()
+    ctx.moveTo(452, 224)
+    ctx.lineTo(528, 182)
+    ctx.lineTo(604, 224)
+    ctx.closePath()
+    ctx.fill()
+
+    // Cypress trees lining road
+    for (const [cx, cy, ch] of [[440, 315, 95], [405, 365, 110], [608, 330, 95], [652, 395, 118]]) {
+      ctx.fillStyle = '#1f4a2c'
+      ctx.beginPath()
+      ctx.ellipse(cx, cy - ch * 0.45, 16, ch * 0.5, 0, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Foreground Golden Sunflowers
+    function sunflower(x, y, r) {
+      ctx.save()
+      ctx.translate(x, y)
+      ctx.strokeStyle = '#366929'
+      ctx.lineWidth = r * 0.16
+      ctx.beginPath()
+      ctx.moveTo(0, 0)
+      ctx.lineTo(0, 180)
+      ctx.stroke()
+      for (let i = 0; i < 12; i++) {
+        ctx.save()
+        ctx.rotate((i * Math.PI * 2) / 12)
+        ctx.fillStyle = i % 2 === 0 ? '#f7c825' : '#eba91a'
+        ctx.beginPath()
+        ctx.ellipse(r * 0.72, 0, r * 0.48, r * 0.22, 0, 0, Math.PI * 2)
+        ctx.fill()
+        ctx.restore()
+      }
+      ctx.fillStyle = '#4f2c16'
+      ctx.beginPath()
+      ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.restore()
+    }
+
+    const flowers = [
+      [115, 535, 58], [245, 585, 66], [375, 545, 54],
+      [745, 550, 62], [875, 595, 70], [180, 650, 56], [810, 665, 54],
+    ]
+    for (const [fx, fy, fr] of flowers) {
+      sunflower(fx, fy, fr)
+    }
+  }
+
+  const PAINTINGS = [
+    {
+      id: 'santorini',
+      title: '산토리니의 푸른 돔',
+      desc: '에게해의 햇살이 내려앉은 하얀 마을과 코발트빛 지붕을 조각으로 완성해 보세요.',
+      render: drawSantorini,
+    },
+    {
+      id: 'amalfi',
+      title: '아말피 레몬 과수원',
+      desc: '지중해 바다가 내려다보이는 테라스 위 탐스러운 레몬 풍경을 맞춰 보세요.',
+      render: drawAmalfi,
+    },
+    {
+      id: 'venice',
+      title: '베네치아 운하의 노을',
+      desc: '황금빛 석양이 물결 위에 번지는 베네치아의 돌다리와 곤돌라를 조립해 보세요.',
+      render: drawVenice,
+    },
+    {
+      id: 'provence',
+      title: '프로방스 라벤더 언덕',
+      desc: '끝없이 펼쳐진 보랏빛 라벤더 밭과 남프랑스 석조 농가를 완성해 보세요.',
+      render: drawProvence,
+    },
+    {
+      id: 'porto',
+      title: '포르투 아줄레주 광장',
+      desc: '푸른 도자기 타일 벽과 노란 트램이 어우러진 포르투갈 광장 풍경입니다.',
+      render: drawPorto,
+    },
+    {
+      id: 'lighthouse',
+      title: '지중해 등대와 항구',
+      desc: '붉은 줄무늬 등대와 잔잔한 항구의 어선들을 한 조각씩 맞춰 보세요.',
+      render: drawLighthouse,
+    },
+    {
+      id: 'olive-cafe',
+      title: '올리브 테라스 카페',
+      desc: '줄무늬 차양 아래 에스프레소와 올리브 나무가 있는 여유로운 해변 카페입니다.',
+      render: drawOliveCafe,
+    },
+    {
+      id: 'tuscany',
+      title: '토스카나 해바라기 들판',
+      desc: '사이프러스 나무 길과 황금빛 해바라기가 가득한 이탈리아 언덕 풍경입니다.',
+      render: drawTuscany,
+    },
+  ]
+
+  function renderPaintingToCanvas(canvas, painting) {
+    const ctx = canvas.getContext('2d')
+    ctx.clearRect(0, 0, 960, 720)
+    painting.render(ctx)
+    // Subtle fine-art canvas linen glaze
+    const vig = ctx.createRadialGradient(480, 360, 300, 480, 360, 620)
+    vig.addColorStop(0, 'rgba(255,255,255,0)')
+    vig.addColorStop(1, 'rgba(38, 26, 16, 0.16)')
+    ctx.fillStyle = vig
+    ctx.fillRect(0, 0, 960, 720)
+  }
+
+  return { PAINTINGS, renderPaintingToCanvas }
+})
+
+;
+'use strict'
+
+;(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory()
+  } else {
+    root.AtelierEngine = factory()
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  const BOARD_W = 960
+  const BOARD_H = 720
+  const DEFAULT_CONFIG = {
+    defaultMode: 'normal',
+    modes: [
+      { id: 'easy', label: '쉬움', cols: 4, rows: 3, hints: 3, seconds: 120 },
+      { id: 'normal', label: '보통', cols: 5, rows: 4, hints: 2, seconds: 180 },
+      { id: 'hard', label: '어려움', cols: 6, rows: 5, hints: 1, seconds: 260 },
+    ],
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0
+    return function () {
+      a |= 0
+      a = (a + 0x6d2b79f5) | 0
+      let t = Math.imul(a ^ (a >>> 15), 1 | a)
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+    }
+  }
+
+  function generatePieces(cols, rows, seed = 1337) {
+    const rnd = mulberry32(seed)
+    const pieceW = BOARD_W / cols
+    const pieceH = BOARD_H / rows
+    const hEdges = Array.from({ length: rows + 1 }, () => Array(cols).fill(0))
+    const vEdges = Array.from({ length: rows }, () => Array(cols + 1).fill(0))
+
+    for (let r = 1; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        hEdges[r][c] = rnd() < 0.5 ? 1 : -1
+      }
+    }
+    for (let r = 0; r < rows; r++) {
+      for (let c = 1; c < cols; c++) {
+        vEdges[r][c] = rnd() < 0.5 ? 1 : -1
+      }
+    }
+
+    const pieces = []
+    let id = 0
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        pieces.push({
+          id: id++,
+          row: r,
+          col: c,
+          x: c * pieceW,
+          y: r * pieceH,
+          cx: (c + 0.5) * pieceW,
+          cy: (r + 0.5) * pieceH,
+          w: pieceW,
+          h: pieceH,
+          // Edge convention: +1 = outward tab, -1 = inward blank, 0 = flat border
+          top: r === 0 ? 0 : -hEdges[r][c],
+          bottom: r === rows - 1 ? 0 : hEdges[r + 1][c],
+          left: c === 0 ? 0 : -vEdges[r][c],
+          right: c === cols - 1 ? 0 : vEdges[r][c + 1],
+          isEdge: r === 0 || r === rows - 1 || c === 0 || c === cols - 1,
+          placed: false,
+        })
+      }
+    }
+
+    // Shuffle tray order
+    const trayOrder = pieces.map((p) => p.id)
+    for (let i = trayOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1))
+      ;[trayOrder[i], trayOrder[j]] = [trayOrder[j], trayOrder[i]]
+    }
+    return { pieces, trayOrder, pieceW, pieceH }
+  }
+
+  function createEngine(config = DEFAULT_CONFIG, paintings = []) {
+    const cfg = config && config.modes ? config : DEFAULT_CONFIG
+    let state = null
+
+    function getMode(id) {
+      return cfg.modes.find((m) => m.id === id) || cfg.modes[0]
+    }
+
+    function newGame({ artIndex = 0, modeId = cfg.defaultMode, timed = false, now = Date.now(), seed } = {}) {
+      const safeIndex = paintings.length ? ((artIndex % paintings.length) + paintings.length) % paintings.length : 0
+      const art = paintings[safeIndex] || { id: 'art-0' }
+      const mode = getMode(modeId)
+      const actualSeed = typeof seed === 'number' ? seed : (now & 0xffffff) ^ ((safeIndex + 1) * 7919)
+      const { pieces, trayOrder, pieceW, pieceH } = generatePieces(mode.cols, mode.rows, actualSeed)
+
+      state = {
+        artIndex: safeIndex,
+        artId: art.id,
+        modeId: mode.id,
+        modeLabel: mode.label,
+        cols: mode.cols,
+        rows: mode.rows,
+        pieceW,
+        pieceH,
+        timed: !!timed,
+        started: false,
+        paused: false,
+        won: false,
+        lost: false,
+        pieces,
+        trayOrder,
+        placedCount: 0,
+        totalPieces: pieces.length,
+        moves: 0,
+        hintsLeft: mode.hints,
+        hintsUsed: 0,
+        score: 0,
+        combo: 0,
+        bestCombo: 0,
+        elapsedMs: 0,
+        limitMs: mode.seconds * 1000,
+        lastTickAt: now,
+        hintPieceId: null,
+        hintUntil: 0,
+      }
+      return snapshot(now)
+    }
+
+    function advanceClock(now) {
+      if (!state || !state.started || state.paused || state.won || state.lost) {
+        if (state) state.lastTickAt = now
+        return
+      }
+      const dt = Math.max(0, now - state.lastTickAt)
+      state.elapsedMs += dt
+      state.lastTickAt = now
+      if (state.timed && state.elapsedMs >= state.limitMs) {
+        state.elapsedMs = state.limitMs
+        state.lost = true
+      }
+    }
+
+    function start(now = Date.now()) {
+      if (!state) return null
+      if (!state.started && !state.won && !state.lost) {
+        state.started = true
+        state.paused = false
+        state.lastTickAt = now
+      }
+      return snapshot(now)
+    }
+
+    function togglePause(force, now = Date.now()) {
+      if (!state || !state.started || state.won || state.lost) return snapshot(now)
+      advanceClock(now)
+      state.paused = typeof force === 'boolean' ? force : !state.paused
+      state.lastTickAt = now
+      return snapshot(now)
+    }
+
+    function shuffleTray(seed = Date.now()) {
+      if (!state) return null
+      const rnd = mulberry32(seed)
+      const arr = state.trayOrder.filter((id) => !state.pieces[id].placed)
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(rnd() * (i + 1))
+        ;[arr[i], arr[j]] = [arr[j], arr[i]]
+      }
+      state.trayOrder = arr
+      return snapshot(Date.now())
+    }
+
+    function tryPlace(pieceId, boardX, boardY, now = Date.now()) {
+      if (!state || !state.started || state.paused || state.won || state.lost) {
+        return { placed: false, ignored: true, state: snapshot(now) }
+      }
+      advanceClock(now)
+      if (state.lost) return { placed: false, ignored: true, state: snapshot(now) }
+
+      const piece = state.pieces[pieceId]
+      if (!piece || piece.placed) {
+        return { placed: false, ignored: true, state: snapshot(now) }
+      }
+
+      state.moves += 1
+      const dist = Math.hypot(boardX - piece.cx, boardY - piece.cy)
+      const snapRadius = Math.min(state.pieceW, state.pieceH) * 0.48
+
+      if (dist <= snapRadius) {
+        piece.placed = true
+        state.placedCount += 1
+        state.trayOrder = state.trayOrder.filter((id) => id !== pieceId)
+        state.combo += 1
+        if (state.combo > state.bestCombo) state.bestCombo = state.combo
+        const points = Math.min(300, 100 + (state.combo - 1) * 35)
+        state.score += points
+
+        let bonusSec = 0
+        if (state.timed && state.combo >= 2) {
+          bonusSec = 4
+          state.limitMs += bonusSec * 1000
+        }
+        if (state.hintPieceId === pieceId) {
+          state.hintPieceId = null
+          state.hintUntil = 0
+        }
+
+        if (state.placedCount >= state.totalPieces) {
+          state.won = true
+          const efficiency = state.moves > 0 ? state.totalPieces / state.moves : 1
+          state.score += Math.round(efficiency * 300)
+          if (state.timed) {
+            const remSec = Math.max(0, Math.floor((state.limitMs - state.elapsedMs) / 1000))
+            state.score += remSec * 5
+          }
+        }
+        return {
+          placed: true,
+          piece: { ...piece },
+          points,
+          bonusSec,
+          won: state.won,
+          state: snapshot(now),
+        }
+      } else {
+        state.combo = 0
+        return { placed: false, state: snapshot(now) }
+      }
+    }
+
+    function useHint(now = Date.now()) {
+      if (!state || !state.started || state.paused || state.won || state.lost) {
+        return { ok: false, state: snapshot(now) }
+      }
+      advanceClock(now)
+      if (state.lost || state.hintsLeft <= 0) return { ok: false, state: snapshot(now) }
+      const nextId = state.trayOrder.find((id) => !state.pieces[id].placed)
+      if (nextId === undefined) return { ok: false, state: snapshot(now) }
+      state.hintsLeft -= 1
+      state.hintsUsed += 1
+      state.combo = 0
+      state.hintPieceId = nextId
+      state.hintUntil = now + 5000
+      return { ok: true, piece: { ...state.pieces[nextId] }, state: snapshot(now) }
+    }
+
+    function tick(now = Date.now()) {
+      advanceClock(now)
+      return snapshot(now)
+    }
+
+    function stars() {
+      if (!state || !state.won) return 0
+      const ratio = state.moves > 0 ? state.totalPieces / state.moves : 1
+      if (ratio >= 0.85 && state.hintsUsed === 0) return 3
+      if (ratio >= 0.65) return 2
+      return 1
+    }
+
+    function snapshot(now = Date.now()) {
+      if (!state) return null
+      const remainingMs = state.timed ? Math.max(0, state.limitMs - state.elapsedMs) : 0
+      return {
+        ...state,
+        pieces: state.pieces.map((p) => ({ ...p })),
+        trayOrder: [...state.trayOrder],
+        remainingMs,
+        stars: stars(),
+        hintActive: state.hintPieceId !== null && now < state.hintUntil,
+      }
+    }
+
+    return {
+      config: cfg,
+      newGame,
+      start,
+      togglePause,
+      shuffleTray,
+      tryPlace,
+      useHint,
+      tick,
+      snapshot,
+    }
+  }
+
+  function rankRecords(records, nextRecord) {
+    const list = nextRecord ? [nextRecord, ...records] : [...records]
+    list.sort((a, b) => {
+      if (a.score !== b.score) return b.score - a.score
+      return a.elapsedMs - b.elapsedMs
+    })
+    const counts = {}
+    const out = []
+    for (const r of list) {
+      const key = `${r.modeId}:${r.timed ? 'rush' : 'classic'}`
+      counts[key] = (counts[key] || 0) + 1
+      if (counts[key] <= 10) out.push(r)
+    }
+    return out
+  }
+
+  return { BOARD_W, BOARD_H, DEFAULT_CONFIG, generatePieces, createEngine, rankRecords }
+})
+
+;
+'use strict'
+
+;(function () {
+  const $ = (s) => document.querySelector(s)
+  const paths = {
+    palette: 'M12 2a10 10 0 1 0 0 20h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1 0-4h4a6 6 0 0 0 6-6A10 10 0 0 0 12 2Z',
+    bolt: 'M14 2 4 14h7l-1 8 10-13h-7Z',
+    book: 'M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+    star: 'M12 2 15 9 22 10 17 15 18 22 12 18 6 22 7 15 2 10 9 9Z',
+    cup: 'M7 3h10v6a5 5 0 0 1-10 0z M7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5m-4 2v6m-5 1h10',
+    gear: 'M10 2h4l.6 2.6 2 .9 2.3-1.3 2.8 4-2 1.8v3.6l2 1.9-2.8 4-2.6-1.2-1.9.8L14 22h-4l-.6-2.9-2-.8-2.4 1.2-2.7-4 2-2V10l-2-1.8 2.7-4 2.4 1.3 2-.9z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+    image: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z M4 16l5-5 4 4 3-3 5 5',
+    time: 'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0 M12 7v5l3 2',
+    piece: 'M4 8h5a2.5 2.5 0 1 1 5 0h5v5a2.5 2.5 0 1 1 0 5v3H4v-5a2.5 2.5 0 1 0 0-5V8Z',
+    moves: 'M3 7h17l-4-4m5 14H4l4 4M20 7l-4 4M4 17l4-4',
+    reset: 'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+    eye: 'M2 12Q12-3 22 12 12 27 2 12z M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+    pause: 'M7 5h3v14H7z M15 5h3v14h-3z',
+    play: 'M7 4l13 8-13 8V4Z',
+    chevLeft: 'M15 18l-6-6 6-6',
+    chevRight: 'M9 18l6-6-6-6',
+    close: 'M6 6l12 12M18 6 6 18',
+  }
+
+  function icon(name) {
+    return (
+      '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+      (paths[name] || '') +
+      '"/></svg>'
+    )
+  }
+
+  document.querySelectorAll('[data-icon]').forEach((el) => {
+    el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon))
+  })
+
+  const STORAGE_KEY = 'atelier_piece_v1'
+  let store = {
+    prefs: {
+      music: true,
+      sfx: true,
+      ghost: true,
+      reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      autoPause: true,
+      modeId: 'normal',
+      timed: false,
+      artIndex: 0,
+    },
+    records: [],
+    cleared: {},
+  }
+
+  function loadLocal() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY)
+      if (raw) {
+        const parsed = JSON.parse(raw)
+        if (parsed && typeof parsed === 'object') {
+          store.prefs = { ...store.prefs, ...(parsed.prefs || {}) }
+          store.records = Array.isArray(parsed.records) ? parsed.records : []
+          store.cleared = parsed.cleared && typeof parsed.cleared === 'object' ? parsed.cleared : {}
+        }
+      }
+    } catch {}
+  }
+
+  function saveStore() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store))
+    } catch {}
+    if (location.protocol.startsWith('http')) {
+      fetch('/api/state', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(store),
+      }).catch(() => {})
+    }
+  }
+
+  async function hydrateFromHost() {
+    if (!location.protocol.startsWith('http')) return
+    try {
+      const res = await fetch('/api/state')
+      if (!res.ok) return
+      const remote = await res.json()
+      if (remote && typeof remote === 'object' && remote.prefs) {
+        store.prefs = { ...store.prefs, ...remote.prefs }
+        if (Array.isArray(remote.records) && remote.records.length >= store.records.length) {
+          store.records = remote.records
+        }
+        store.cleared = { ...store.cleared, ...(remote.cleared || {}) }
+        applyPrefs()
+        renderArtDots()
+      }
+    } catch {}
+  }
+
+  loadLocal()
+
+  const PAINTINGS = window.AtelierPaintings.PAINTINGS
+  const renderPaintingToCanvas = window.AtelierPaintings.renderPaintingToCanvas
+  const cfg = window.__ATELIER_CONFIG__ || window.AtelierEngine.DEFAULT_CONFIG
+  const engine = window.AtelierEngine.createEngine(cfg, PAINTINGS)
+  const audio = window.AtelierAudio
+
+  const boardCanvas = $('#boardCanvas')
+  const dragLayer = $('#dragLayer')
+  const fxCanvas = $('#fx')
+  const pieceTray = $('#pieceTray')
+  const popup = $('#popup')
+  const modalContent = $('#content')
+
+  const masterCanvas = document.createElement('canvas')
+  masterCanvas.width = 960
+  masterCanvas.height = 720
+
+  let state = null
+  let pieceSprites = new Map() // id -> {canvas, pad}
+  let edgeOnly = false
+  let selectedPieceId = null
+  let dragging = null // {id, clientX, clientY, moved}
+  let particles = []
+  let snapFlashes = [] // {piece, until}
+  let toastTimer = null
+  let rewardTimer = null
+  let endHandled = false
+
+  // Draw true Bezier interlocking jigsaw silhouette
+  function traceJigsawPath(ctx, x, y, w, h, edges) {
+    const tabX = w * 0.22
+    const tabY = h * 0.22
+
+    ctx.beginPath()
+    ctx.moveTo(x, y)
+
+    // Top edge (left -> right)
+    if (edges.top === 0) {
+      ctx.lineTo(x + w, y)
+    } else {
+      const dir = -edges.top * tabY // outward tab goes up (-y)
+      ctx.lineTo(x + w * 0.36, y)
+      ctx.bezierCurveTo(x + w * 0.34, y + dir * 0.25, x + w * 0.30, y + dir, x + w * 0.5, y + dir)
+      ctx.bezierCurveTo(x + w * 0.70, y + dir, x + w * 0.66, y + dir * 0.25, x + w * 0.64, y)
+      ctx.lineTo(x + w, y)
+    }
+
+    // Right edge (top -> bottom)
+    if (edges.right === 0) {
+      ctx.lineTo(x + w, y + h)
+    } else {
+      const dir = edges.right * tabX // outward tab goes right (+x)
+      ctx.lineTo(x + w, y + h * 0.36)
+      ctx.bezierCurveTo(x + w + dir * 0.25, y + h * 0.34, x + w + dir, y + h * 0.30, x + w + dir, y + h * 0.5)
+      ctx.bezierCurveTo(x + w + dir, y + h * 0.70, x + w + dir * 0.25, y + h * 0.66, x + w, y + h * 0.64)
+      ctx.lineTo(x + w, y + h)
+    }
+
+    // Bottom edge (right -> left)
+    if (edges.bottom === 0) {
+      ctx.lineTo(x, y + h)
+    } else {
+      const dir = edges.bottom * tabY // outward tab goes down (+y)
+      ctx.lineTo(x + w * 0.64, y + h)
+      ctx.bezierCurveTo(x + w * 0.66, y + h + dir * 0.25, x + w * 0.70, y + h + dir, x + w * 0.5, y + h + dir)
+      ctx.bezierCurveTo(x + w * 0.30, y + h + dir, x + w * 0.34, y + h + dir * 0.25, x + w * 0.36, y + h)
+      ctx.lineTo(x, y + h)
+    }
+
+    // Left edge (bottom -> top)
+    if (edges.left === 0) {
+      ctx.lineTo(x, y)
+    } else {
+      const dir = -edges.left * tabX // outward tab goes left (-x)
+      ctx.lineTo(x, y + h * 0.64)
+      ctx.bezierCurveTo(x + dir * 0.25, y + h * 0.66, x + dir, y + h * 0.70, x + dir, y + h * 0.5)
+      ctx.bezierCurveTo(x + dir, y + h * 0.30, x + dir * 0.25, y + h * 0.34, x, y + h * 0.36)
+      ctx.lineTo(x, y)
+    }
+
+    ctx.closePath()
+  }
+
+  function buildPieceSprites() {
+    pieceSprites.clear()
+    const pad = Math.ceil(Math.max(state.pieceW, state.pieceH) * 0.3)
+    for (const p of state.pieces) {
+      const c = document.createElement('canvas')
+      c.width = Math.ceil(p.w + pad * 2)
+      c.height = Math.ceil(p.h + pad * 2)
+      const ctx = c.getContext('2d')
+      ctx.save()
+      traceJigsawPath(ctx, pad, pad, p.w, p.h, p)
+      ctx.clip()
+      ctx.drawImage(masterCanvas, p.x - pad, p.y - pad, p.w + pad * 2, p.h + pad * 2, 0, 0, c.width, c.height)
+      ctx.restore()
+
+      // Tactile bevel stroke
+      ctx.save()
+      traceJigsawPath(ctx, pad, pad, p.w, p.h, p)
+      ctx.strokeStyle = 'rgba(255, 252, 244, 0.55)'
+      ctx.lineWidth = 2.5
+      ctx.stroke()
+      ctx.strokeStyle = 'rgba(36, 27, 21, 0.35)'
+      ctx.lineWidth = 1.2
+      ctx.stroke()
+      ctx.restore()
+
+      pieceSprites.set(p.id, { canvas: c, pad })
+    }
+  }
+
+  function fmtTime(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000))
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')
+  }
+
+  function toast(msg) {
+    clearTimeout(toastTimer)
+    const el = $('#message')
+    el.textContent = msg
+    el.style.display = 'block'
+    toastTimer = setTimeout(() => (el.style.display = 'none'), 2400)
+  }
+
+  function showReward(msg) {
+    clearTimeout(rewardTimer)
+    const el = $('#reward')
+    el.textContent = msg
+    el.style.display = 'block'
+    rewardTimer = setTimeout(() => (el.style.display = 'none'), 1700)
+  }
+
+  function applyPrefs() {
+    document.body.classList.toggle('reduced', !!store.prefs.reduced)
+    audio.setMusic(store.prefs.music)
+    audio.setSfx(store.prefs.sfx)
+    $('#ghostBtn').setAttribute('aria-pressed', String(!!store.prefs.ghost))
+  }
+
+  function buildModeTabs() {
+    const el = $('#modes')
+    el.replaceChildren()
+    for (const m of cfg.modes) {
+      const b = document.createElement('button')
+      b.textContent = m.label
+      b.title = `${m.cols} × ${m.rows} (${m.cols * m.rows}조각)`
+      b.dataset.mode = m.id
+      b.onclick = () => {
+        audio.unlock()
+        audio.click()
+        store.prefs.modeId = m.id
+        saveStore()
+        setupGame()
+      }
+      el.append(b)
+    }
+  }
+
+  function renderArtDots() {
+    const wrap = $('#artDots')
+    wrap.replaceChildren()
+    PAINTINGS.forEach((art, idx) => {
+      const dot = document.createElement('span')
+      if (state && state.artIndex === idx) dot.classList.add('active')
+      else if (store.cleared[art.id]) dot.classList.add('cleared')
+      dot.title = art.title
+      dot.onclick = () => {
+        audio.unlock()
+        audio.click()
+        store.prefs.artIndex = idx
+        saveStore()
+        setupGame()
+      }
+      wrap.append(dot)
+    })
+  }
+
+  function renderTray() {
+    pieceTray.replaceChildren()
+    if (!state) return
+    const unplaced = state.trayOrder
+      .map((id) => state.pieces[id])
+      .filter((p) => !p.placed && (!edgeOnly || p.isEdge))
+
+    $('#trayCount').textContent = String(state.totalPieces - state.placedCount)
+
+    for (const p of unplaced) {
+      const card = document.createElement('div')
+      card.className = 'tray-piece'
+      if (selectedPieceId === p.id) card.classList.add('selected')
+      if (state.hintPieceId === p.id && Date.now() < state.hintUntil) card.classList.add('hinted')
+      card.dataset.id = String(p.id)
+
+      const sprite = pieceSprites.get(p.id)
+      if (sprite) {
+        const thumb = document.createElement('canvas')
+        thumb.width = sprite.canvas.width
+        thumb.height = sprite.canvas.height
+        thumb.getContext('2d').drawImage(sprite.canvas, 0, 0)
+        card.append(thumb)
+      }
+
+      card.addEventListener('pointerdown', (ev) => {
+        if (!state.started || state.paused || state.won || state.lost) return
+        audio.unlock()
+        audio.pickup()
+        selectedPieceId = p.id
+        dragging = {
+          id: p.id,
+          startX: ev.clientX,
+          startY: ev.clientY,
+          clientX: ev.clientX,
+          clientY: ev.clientY,
+          moved: false,
+        }
+        renderTray()
+      })
+
+      pieceTray.append(card)
+    }
+  }
+
+  function setupGame() {
+    endHandled = false
+    selectedPieceId = null
+    dragging = null
+    snapFlashes = []
+    state = engine.newGame({
+      artIndex: store.prefs.artIndex,
+      modeId: store.prefs.modeId,
+      timed: store.prefs.timed,
+      now: Date.now(),
+    })
+
+    const art = PAINTINGS[state.artIndex]
+    renderPaintingToCanvas(masterCanvas, art)
+    buildPieceSprites()
+
+    $('#artNumber').textContent = `CANVAS ${String(state.artIndex + 1).padStart(2, '0')} / ${String(PAINTINGS.length).padStart(2, '0')}`
+    $('#artTitle').textContent = art.title
+    $('#artDesc').textContent = art.desc
+    $('#overlayArtTitle').textContent = art.title
+    $('#overlayMeta').textContent =
+      `${state.modeLabel} · ${state.cols} × ${state.rows} (${state.totalPieces}조각) · 힌트 ${state.hintsLeft}회` +
+      (state.timed ? ` · ${Math.round(state.limitMs / 1000)}초` : '')
+
+    $('#classic').setAttribute('aria-pressed', String(!state.timed))
+    $('#rush').setAttribute('aria-pressed', String(state.timed))
+    document.querySelectorAll('#modes button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === state.modeId))
+    })
+
+    $('#startOverlay').classList.remove('hidden')
+    $('#pauseOverlay').classList.add('hidden')
+    $('#guide').textContent = '난이도를 고르고 퍼즐 시작을 눌러 주세요.'
+    renderArtDots()
+    renderTray()
+    syncHUD()
+    drawBoard()
+  }
+
+  function startGame() {
+    audio.unlock()
+    audio.click()
+    state = engine.start(Date.now())
+    $('#startOverlay').classList.add('hidden')
+    $('#pauseOverlay').classList.add('hidden')
+    $('#guide').textContent = '트레이의 조각을 보드로 드래그하거나, 선택한 뒤 알맞은 칸을 클릭하세요.'
+    audio.setPaused(false)
+    syncHUD()
+  }
+
+  function syncHUD() {
+    if (!state) return
+    $('#score').textContent = String(state.score)
+    $('#chain').textContent = `콤보 ×${state.combo}`
+    $('#placedCount').textContent = `${state.placedCount} / ${state.totalPieces}`
+    $('#movesCount').textContent = String(state.moves)
+    $('#hintsLeft').textContent = String(state.hintsLeft)
+    $('#hintBtn').disabled = !state.started || state.paused || state.won || state.lost || state.hintsLeft <= 0
+    $('#pauseBtn').disabled = !state.started || state.won || state.lost
+
+    const displayMs = state.timed ? Math.ceil(state.remainingMs / 1000) * 1000 : state.elapsedMs
+    $('#clock').textContent = fmtTime(displayMs)
+
+    const urgent = state.timed && state.started && !state.paused && !state.won && !state.lost && state.remainingMs <= 20000
+    document.body.classList.toggle('urgent', urgent)
+
+    const pct = state.timed
+      ? (state.remainingMs / Math.max(1, state.limitMs)) * 100
+      : (state.placedCount / Math.max(1, state.totalPieces)) * 100
+    $('#fill').style.width = `${Math.max(0, Math.min(100, pct))}%`
+  }
+
+  function spawnParticles(clientX, clientY, color = '#d89b3c', count = 20) {
+    if (store.prefs.reduced) return
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4
+      const spd = 2 + Math.random() * 4.5
+      particles.push({
+        x: clientX,
+        y: clientY,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.5,
+        r: 2.5 + Math.random() * 3.5,
+        color,
+        life: 1,
+      })
+    }
+  }
+
+  function attemptPlace(pieceId, clientX, clientY) {
+    const rect = boardCanvas.getBoundingClientRect()
+    if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
+      return false
+    }
+    const bx = ((clientX - rect.left) / rect.width) * 960
+    const by = ((clientY - rect.top) / rect.height) * 720
+    const res = engine.tryPlace(pieceId, bx, by, Date.now())
+    state = res.state
+    if (res.ignored) return false
+
+    if (res.placed) {
+      audio.snap(state.combo)
+      selectedPieceId = null
+      snapFlashes.push({ piece: res.piece, until: performance.now() + 550 })
+      const sx = rect.left + (res.piece.cx / 960) * rect.width
+      const sy = rect.top + (res.piece.cy / 720) * rect.height
+      spawnParticles(sx, sy, '#d89b3c', 22)
+      const bonusText = res.bonusSec ? ` · +${res.bonusSec}초` : ''
+      showReward(`+${res.points}점! 콤보 ×${state.combo}${bonusText}`)
+      $('#guide').textContent = `완벽하게 맞았습니다! (${state.placedCount}/${state.totalPieces})`
+      renderTray()
+      syncHUD()
+      if (res.won) handleGameEnd(true)
+      return true
+    } else {
+      audio.miss()
+      toast('조금 다른 위치예요. 주변 색감과 테두리 모양을 확인해 보세요.')
+      syncHUD()
+      return false
+    }
+  }
+
+  function handleGameEnd(won) {
+    if (endHandled) return
+    endHandled = true
+    if (won) {
+      audio.win()
+      const art = PAINTINGS[state.artIndex]
+      const prev = store.cleared[art.id] || { stars: 0, bestScore: 0 }
+      store.cleared[art.id] = {
+        stars: Math.max(prev.stars, state.stars),
+        bestScore: Math.max(prev.bestScore, state.score),
+      }
+      store.records = window.AtelierEngine.rankRecords(store.records, {
+        artTitle: art.title,
+        modeId: state.modeId,
+        modeLabel: state.modeLabel,
+        timed: state.timed,
+        score: state.score,
+        elapsedMs: state.elapsedMs,
+        moves: state.moves,
+        date: new Date().toISOString().slice(0, 10),
+      })
+      saveStore()
+      renderArtDots()
+      openResultModal(true)
+    } else {
+      audio.lose()
+      openResultModal(false)
+    }
+  }
+
+  function drawBoard() {
+    const ctx = boardCanvas.getContext('2d')
+    ctx.clearRect(0, 0, 960, 720)
+    if (!state) return
+
+    // Warm linen board base
+    ctx.fillStyle = '#efe5d4'
+    ctx.fillRect(0, 0, 960, 720)
+
+    // Ghost reference preview (or full painting before game starts / when won)
+    if (!state.started || state.won) {
+      ctx.save()
+      ctx.globalAlpha = state.won ? 1 : 0.88
+      ctx.drawImage(masterCanvas, 0, 0)
+      ctx.restore()
+    } else if (store.prefs.ghost) {
+      ctx.save()
+      ctx.globalAlpha = 0.22
+      ctx.drawImage(masterCanvas, 0, 0)
+      ctx.restore()
+    }
+
+    // Subtle interlocking slot outlines for unplaced pieces
+    if (state.started && !state.won) {
+      ctx.save()
+      ctx.strokeStyle = 'rgba(29, 81, 133, 0.16)'
+      ctx.lineWidth = 1.5
+      for (const p of state.pieces) {
+        if (p.placed) continue
+        traceJigsawPath(ctx, p.x, p.y, p.w, p.h, p)
+        ctx.stroke()
+      }
+      ctx.restore()
+    }
+
+    // Draw placed interlocking pieces
+    for (const p of state.pieces) {
+      if (!p.placed) continue
+      const sprite = pieceSprites.get(p.id)
+      if (!sprite) continue
+      ctx.drawImage(sprite.canvas, p.x - sprite.pad, p.y - sprite.pad)
+    }
+
+    // Snap flash glow
+    const now = performance.now()
+    snapFlashes = snapFlashes.filter((f) => f.until > now)
+    for (const f of snapFlashes) {
+      const a = (f.until - now) / 550
+      ctx.save()
+      traceJigsawPath(ctx, f.piece.x, f.piece.y, f.piece.w, f.piece.h, f.piece)
+      ctx.strokeStyle = `rgba(216, 155, 60, ${a})`
+      ctx.lineWidth = 7
+      ctx.stroke()
+      ctx.restore()
+    }
+
+    // Active Hint target highlight
+    if (state.started && !state.paused && state.hintPieceId !== null && Date.now() < state.hintUntil) {
+      const hp = state.pieces[state.hintPieceId]
+      if (hp && !hp.placed) {
+        const pulse = 0.45 + 0.55 * Math.sin(now / 150)
+        ctx.save()
+        traceJigsawPath(ctx, hp.x, hp.y, hp.w, hp.h, hp)
+        ctx.fillStyle = `rgba(216, 155, 60, ${0.18 + pulse * 0.16})`
+        ctx.fill()
+        ctx.strokeStyle = `rgba(201, 90, 56, ${0.65 + pulse * 0.35})`
+        ctx.lineWidth = 5
+        ctx.stroke()
+        ctx.restore()
+      }
+    }
+  }
+
+  function drawDragLayer() {
+    const ctx = dragLayer.getContext('2d')
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
+    if (!dragging || !dragging.moved) return
+    const sprite = pieceSprites.get(dragging.id)
+    if (!sprite) return
+
+    const rect = boardCanvas.getBoundingClientRect()
+    const scale = rect.width / 960
+    const drawW = sprite.canvas.width * scale
+    const drawH = sprite.canvas.height * scale
+
+    ctx.save()
+    ctx.shadowColor = 'rgba(24, 18, 12, 0.38)'
+    ctx.shadowBlur = 22
+    ctx.shadowOffsetY = 12
+    ctx.drawImage(sprite.canvas, dragging.clientX - drawW / 2, dragging.clientY - drawH / 2, drawW, drawH)
+    ctx.restore()
+  }
+
+  // Global pointer drag handlers
+  window.addEventListener('pointermove', (ev) => {
+    if (!dragging) return
+    dragging.clientX = ev.clientX
+    dragging.clientY = ev.clientY
+    if (!dragging.moved && Math.hypot(ev.clientX - dragging.startX, ev.clientY - dragging.startY) > 6) {
+      dragging.moved = true
+    }
+  })
+
+  window.addEventListener('pointerup', (ev) => {
+    if (!dragging) return
+    const active = dragging
+    dragging = null
+    if (active.moved) {
+      attemptPlace(active.id, ev.clientX, ev.clientY)
+    }
+  })
+
+  // Click-to-place comfort when a piece is selected in the tray
+  boardCanvas.addEventListener('click', (ev) => {
+    if (!state || !state.started || state.paused || state.won || state.lost) return
+    if (selectedPieceId === null) {
+      toast('먼저 아래 트레이에서 조각을 선택하거나 드래그하세요.')
+      return
+    }
+    attemptPlace(selectedPieceId, ev.clientX, ev.clientY)
+  })
+
+  // Modals
+  function openModal(title, bodyHtml, onReady) {
+    modalContent.innerHTML = `<div class="modal-head"><h2>${title}</h2><button class="close-btn" id="closeModalBtn" aria-label="닫기">${icon('close')}</button></div>${bodyHtml}`
+    $('#closeModalBtn').onclick = () => popup.close()
+    if (onReady) onReady()
+    if (!popup.open) popup.showModal()
+  }
+
+  function openResultModal(won) {
+    const art = PAINTINGS[state.artIndex]
+    const starStr = won ? '★'.repeat(state.stars) + '☆'.repeat(3 - state.stars) : '☆☆☆'
+    const title = won ? '지중해 작품이 완성되었습니다!' : '시간이 종료되었습니다'
+    openModal(
+      title,
+      `<div class="result-summary">
+        <div class="result-stars">${starStr}</div>
+        <p style="margin:0;color:var(--muted)">${art.title} · ${state.modeLabel} (${state.cols}×${state.rows})</p>
+        <div class="result-grid">
+          <div class="result-box"><span>최종 점수</span><b>${state.score}</b></div>
+          <div class="result-box"><span>소요 시간</span><b>${fmtTime(state.elapsedMs)}</b></div>
+          <div class="result-box"><span>시도 횟수</span><b>${state.moves}</b></div>
+        </div>
+        <div class="overlay-actions">
+          <button id="resNext" class="primary-cta">${won ? '다음 작품으로' : '다시 도전'}</button>
+          <button id="resReplay" class="ghost-btn">이 작품 다시하기</button>
+        </div>
+      </div>`,
+      () => {
+        $('#resNext').onclick = () => {
+          popup.close()
+          if (won) {
+            store.prefs.artIndex = (state.artIndex + 1) % PAINTINGS.length
+            saveStore()
+          }
+          setupGame()
+          startGame()
+        }
+        $('#resReplay').onclick = () => {
+          popup.close()
+          setupGame()
+          startGame()
+        }
+      },
+    )
+  }
+
+  function openGallery() {
+    audio.click()
+    const count = Object.keys(store.cleared).length
+    const items = PAINTINGS.map((art, idx) => {
+      const rec = store.cleared[art.id]
+      const stars = rec ? '★'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars) : '미완성'
+      return `<div class="gallery-item ${rec ? '' : 'locked'}" data-idx="${idx}">
+        <canvas width="960" height="720" id="artgal_${idx}"></canvas>
+        <div class="gallery-meta"><strong>${idx + 1}. ${art.title}</strong><span>${stars}${rec ? ' · ' + rec.bestScore + '점' : ''}</span></div>
+      </div>`
+    }).join('')
+    openModal(`아틀리에 화랑 (${count} / ${PAINTINGS.length})`, `<div class="gallery-grid">${items}</div>`, () => {
+      PAINTINGS.forEach((art, idx) => {
+        const c = $(`#artgal_${idx}`)
+        if (c) renderPaintingToCanvas(c, art)
+      })
+      modalContent.querySelectorAll('.gallery-item').forEach((el) => {
+        el.onclick = () => {
+          store.prefs.artIndex = Number(el.dataset.idx)
+          saveStore()
+          popup.close()
+          setupGame()
+        }
+      })
+    })
+  }
+
+  function openRecords() {
+    audio.click()
+    const rows = store.records.length
+      ? store.records
+          .slice(0, 15)
+          .map(
+            (r, i) =>
+              `<tr><td>${i + 1}</td><td>${r.artTitle}</td><td>${r.modeLabel} · ${r.timed ? '시간' : '클래식'}</td><td><strong>${r.score}</strong></td><td>${fmtTime(r.elapsedMs)}</td><td>${r.moves}회</td></tr>`,
+          )
+          .join('')
+      : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:26px">아직 기록이 없습니다. 첫 작품을 완성해 보세요!</td></tr>`
+    openModal(
+      '최고 기록',
+      `<table class="records-table"><thead><tr><th>#</th><th>작품</th><th>모드</th><th>점수</th><th>시간</th><th>시도</th></tr></thead><tbody>${rows}</tbody></table>`,
+    )
+  }
+
+  function openSettings() {
+    audio.click()
+    openModal(
+      '환경 설정',
+      `<div>
+        <div class="setting-row"><label><strong>배경 음악</strong><small>지중해 어쿠스틱 앰비언트 배경음</small></label><input type="checkbox" id="optMusic" ${store.prefs.music ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>효과음</strong><small>조각 집기, 스냅, 힌트 효과음</small></label><input type="checkbox" id="optSfx" ${store.prefs.sfx ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>밑그림 보기</strong><small>보드 위에 은은한 참고 그림 표시</small></label><input type="checkbox" id="optGhost" ${store.prefs.ghost ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>자동 일시정지</strong><small>창을 벗어나면 자동으로 일시정지</small></label><input type="checkbox" id="optAutoPause" ${store.prefs.autoPause ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>모션 줄이기</strong><small>파티클 효과 최소화</small></label><input type="checkbox" id="optReduced" ${store.prefs.reduced ? 'checked' : ''}></div>
+      </div>`,
+      () => {
+        $('#optMusic').onchange = (e) => {
+          store.prefs.music = e.target.checked
+          applyPrefs()
+          saveStore()
+        }
+        $('#optSfx').onchange = (e) => {
+          store.prefs.sfx = e.target.checked
+          applyPrefs()
+          saveStore()
+        }
+        $('#optGhost').onchange = (e) => {
+          store.prefs.ghost = e.target.checked
+          applyPrefs()
+          saveStore()
+        }
+        $('#optAutoPause').onchange = (e) => {
+          store.prefs.autoPause = e.target.checked
+          saveStore()
+        }
+        $('#optReduced').onchange = (e) => {
+          store.prefs.reduced = e.target.checked
+          applyPrefs()
+          saveStore()
+        }
+      },
+    )
+  }
+
+  // Controls
+  $('#startBtn').onclick = startGame
+  $('#resumeBtn').onclick = () => {
+    audio.click()
+    state = engine.togglePause(false, Date.now())
+    $('#pauseOverlay').classList.add('hidden')
+    audio.setPaused(false)
+    syncHUD()
+  }
+  $('#restartFromPause').onclick = () => {
+    audio.click()
+    setupGame()
+    startGame()
+  }
+  $('#resetBtn').onclick = () => {
+    audio.unlock()
+    audio.click()
+    setupGame()
+    startGame()
+  }
+  $('#hintBtn').onclick = () => {
+    audio.unlock()
+    const res = engine.useHint(Date.now())
+    state = res.state
+    if (res.ok) {
+      audio.hint()
+      selectedPieceId = res.piece.id
+      edgeOnly = false
+      $('#edgeFilterBtn').setAttribute('aria-pressed', 'false')
+      renderTray()
+      toast('강조된 조각을 보드의 빛나는 위치에 맞춰 보세요!')
+      syncHUD()
+    }
+  }
+  $('#pauseBtn').onclick = () => {
+    if (!state || !state.started || state.won || state.lost) return
+    audio.click()
+    state = engine.togglePause(undefined, Date.now())
+    $('#pauseOverlay').classList.toggle('hidden', !state.paused)
+    audio.setPaused(state.paused)
+    syncHUD()
+  }
+  $('#classic').onclick = () => {
+    audio.unlock()
+    audio.click()
+    store.prefs.timed = false
+    saveStore()
+    setupGame()
+  }
+  $('#rush').onclick = () => {
+    audio.unlock()
+    audio.click()
+    store.prefs.timed = true
+    saveStore()
+    setupGame()
+  }
+  $('#prevArt').onclick = () => {
+    audio.unlock()
+    audio.click()
+    store.prefs.artIndex = (store.prefs.artIndex - 1 + PAINTINGS.length) % PAINTINGS.length
+    saveStore()
+    setupGame()
+  }
+  $('#nextArt').onclick = () => {
+    audio.unlock()
+    audio.click()
+    store.prefs.artIndex = (store.prefs.artIndex + 1) % PAINTINGS.length
+    saveStore()
+    setupGame()
+  }
+  $('#ghostBtn').onclick = () => {
+    audio.click()
+    store.prefs.ghost = !store.prefs.ghost
+    applyPrefs()
+    saveStore()
+  }
+  $('#edgeFilterBtn').onclick = () => {
+    audio.click()
+    edgeOnly = !edgeOnly
+    $('#edgeFilterBtn').setAttribute('aria-pressed', String(edgeOnly))
+    renderTray()
+  }
+  $('#shuffleTrayBtn').onclick = () => {
+    if (!state) return
+    audio.click()
+    state = engine.shuffleTray(Date.now())
+    renderTray()
+  }
+  $('#galleryBtn').onclick = openGallery
+  $('#recordsBtn').onclick = openRecords
+  $('#settingsBtn').onclick = openSettings
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (popup.open) popup.close()
+      else $('#pauseBtn').click()
+    } else if (!popup.open && (e.key === 'h' || e.key === 'H')) {
+      $('#hintBtn').click()
+    } else if (!popup.open && (e.key === 'g' || e.key === 'G')) {
+      $('#ghostBtn').click()
+    } else if (!popup.open && (e.key === 'e' || e.key === 'E')) {
+      $('#edgeFilterBtn').click()
+    }
+  })
+
+  window.addEventListener('blur', () => {
+    if (store.prefs.autoPause && state && state.started && !state.paused && !state.won && !state.lost) {
+      state = engine.togglePause(true, Date.now())
+      $('#pauseOverlay').classList.remove('hidden')
+      audio.setPaused(true)
+      syncHUD()
+    }
+  })
+
+  function resizeLayers() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    for (const c of [dragLayer, fxCanvas]) {
+      c.width = Math.floor(window.innerWidth * dpr)
+      c.height = Math.floor(window.innerHeight * dpr)
+      c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+  }
+  window.addEventListener('resize', resizeLayers)
+  resizeLayers()
+
+  function loop() {
+    if (state && state.started && !state.paused && !state.won && !state.lost) {
+      state = engine.tick(Date.now())
+      syncHUD()
+      if (state.lost) handleGameEnd(false)
+    }
+    drawBoard()
+    drawDragLayer()
+
+    const fctx = fxCanvas.getContext('2d')
+    fctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
+    particles = particles.filter((p) => p.life > 0.02)
+    for (const p of particles) {
+      p.x += p.vx
+      p.y += p.vy
+      p.vy += 0.16
+      p.life *= 0.94
+      fctx.globalAlpha = p.life
+      fctx.fillStyle = p.color
+      fctx.beginPath()
+      fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+      fctx.fill()
+    }
+    fctx.globalAlpha = 1
+
+    requestAnimationFrame(loop)
+  }
+
+  buildModeTabs()
+  applyPrefs()
+  setupGame()
+  hydrateFromHost()
+  requestAnimationFrame(loop)
+})()
+
+</script>
+</body>
+</html>
